@@ -1,0 +1,37 @@
+//
+// SPDX-FileCopyrightText: oddlyspaced
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "DerpSummarizer",
+
+    defaults: ["SettingsLibDefaults"],
+
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    privapp_allowlist: "privapp_allowlist_org.derpfest.summarizer.xml",
+
+    // ExtServices is replaced as the notification assistant, see SummarizerAssistant.
+    static_libs: [
+        "androidx.annotation_annotation",
+        "androidx.preference_preference",
+        "guava",
+        "TextClassifierNotificationLibNoManifest",
+    ],
+
+    jni_libs: ["libderpsummarizer_jni"],
+    // Keep the library inside the APK; it is loaded from system_ext.
+    use_embedded_native_libs: true,
+    compile_multilib: "64",
+
+    optimize: {
+        enabled: false,
+    },
+}

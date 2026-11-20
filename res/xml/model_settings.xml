@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: oddlyspaced
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/settings_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="intro"
+        android:title="@string/settings_intro" />
+
+    <PreferenceCategory
+        android:key="status_category"
+        android:title="@string/status_category">
+
+        <Preference
+            android:key="assistant_status"
+            android:title="@string/assistant_status_title" />
+
+        <Preference
+            android:key="summaries_settings"
+            android:title="@string/summaries_settings_title"
+            android:summary="@string/summaries_settings_summary">
+            <intent android:action="android.settings.NOTIFICATION_SUMMARIZATION" />
+        </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="model_category"
+        android:title="@string/model_category">
+
+        <ListPreference
+            android:key="model_select"
+            android:title="@string/model_select_title"
+            android:persistent="false" />
+
+        <Preference
+            android:key="model_status"
+            android:selectable="false" />
+
+        <Preference
+            android:key="model_download" />
+
+        <Preference
+            android:key="model_delete"
+            android:title="@string/model_delete_title" />
+
+        <Preference
+            android:key="check_updates"
+            android:title="@string/check_updates_title" />
+
+        <SwitchPreferenceCompat
+            android:key="wifi_only"
+            android:title="@string/wifi_only_title"
+            android:summary="@string/wifi_only_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="test_category"
+        android:title="@string/test_category">
+
+        <Preference
+            android:key="try_summary"
+            android:title="@string/try_summary_title"
+            android:summary="@string/try_summary_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>

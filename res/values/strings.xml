@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: oddlyspaced
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Notification summaries</string>
+    <string name="settings_title">On-device model</string>
+    <string name="settings_intro">Summaries of long messages and group chats are written by a small AI model that runs on this phone. The model is downloaded once; your messages never leave the device.</string>
+
+    <string name="status_category">Status</string>
+    <string name="assistant_status_title">Notification assistant</string>
+    <string name="assistant_status_active">Active</string>
+    <string name="assistant_status_inactive">Not active. Tap to use the on-device summarizer</string>
+    <string name="summaries_settings_title">Notification summaries</string>
+    <string name="summaries_settings_summary">Turn summaries on or off and choose apps</string>
+
+    <string name="model_category">Model</string>
+    <string name="model_select_title">Model</string>
+    <string name="model_not_downloaded">Not downloaded · %1$s</string>
+    <string name="model_ready">Downloaded · %1$s · version %2$s</string>
+    <string name="model_update_available">Update available · version %1$s → %2$s</string>
+    <string name="model_downloading">Downloading %1$d%% · %2$s of %3$s</string>
+    <string name="model_verifying">Verifying download…</string>
+    <string name="model_failed">Download failed: %1$s</string>
+    <string name="model_download_title">Download model</string>
+    <string name="model_update_title">Update model</string>
+    <string name="model_redownload_title">Redownload model</string>
+    <string name="model_cancel_title">Cancel download</string>
+    <string name="model_download_summary">%1$s download</string>
+    <string name="model_delete_title">Delete model</string>
+    <string name="model_delete_summary">Frees %1$s. Summaries stop until a model is downloaded again</string>
+    <string name="model_delete_confirm">Delete %1$s from this device?</string>
+
+    <string name="check_updates_title">Check for updates</string>
+    <string name="check_updates_never">Never checked</string>
+    <string name="check_updates_last">Last checked %1$s</string>
+    <string name="check_updates_checking">Checking…</string>
+    <string name="check_updates_up_to_date">Model is up to date</string>
+    <string name="check_updates_found">An update is available</string>
+    <string name="check_updates_failed">Couldn\'t check for updates: %1$s</string>
+
+    <string name="wifi_only_title">Download over Wi‑Fi only</string>
+    <string name="wifi_only_summary">Don\'t use mobile data for model downloads</string>
+
+    <string name="test_category">Test</string>
+    <string name="try_summary_title">Try a sample summary</string>
+    <string name="try_summary_summary">Summarize an example group chat with the current model</string>
+    <string name="try_summary_running">Summarizing…</string>
+    <string name="try_summary_result">%1$s\n\n(took %2$.1f s)</string>
+    <string name="try_summary_failed">The model couldn\'t produce a summary</string>
+    <string name="try_summary_no_model">Download a model first</string>
+    <string name="try_summary_sample">Conversation: Weekend trip (group chat)\nRahul: are we still on for saturday?\nPriya: yes! but can we leave at 7 instead of 6, I have a call till 6:30\nAmit: works for me\nRahul: ok 7 it is. I\'ll book the cab, bring your own sleeping bags\nPriya: someone needs to get snacks\nAmit: I\'ll get snacks and drinks\nRahul: perfect, meet at my place\n</string>
+
+    <string name="download_channel_name">Model downloads</string>
+    <string name="download_notification_title">Downloading %1$s</string>
+    <string name="download_notification_progress">%1$d%%</string>
+    <string name="download_error_metered">Connect to Wi‑Fi or allow mobile data downloads</string>
+    <string name="download_error_checksum">The downloaded file is corrupt</string>
+</resources>

@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: oddlyspaced
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libderpsummarizer_jni",
+    srcs: [
+        "summarizer_core.cpp",
+        "summarizer_jni.cpp",
+    ],
+    static_libs: ["libllama_derp"],
+    header_libs: ["jni_headers"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-O3",
+    ],
+    cppflags: ["-fexceptions"],
+    rtti: true,
+    stl: "libc++_static",
+    sdk_version: "current",
+    shared_libs: [
+        "liblog",
+        "libdl",
+    ],
+    compile_multilib: "64",
+}
