@@ -13,11 +13,22 @@ import android.util.Log;
 
 import org.derpfest.summarizer.notification.SummarizerAssistant;
 
+import java.util.Arrays;
+
 /** Makes this app the system notification assistant. */
 public final class AssistantActivation {
     private static final String TAG = "AssistantActivation";
     private static final String PREFS = "activation";
-    private static final String KEY_MIGRATED = "migrated_from_extservices";
+    private static final String KEY_MIGRATED = "migrated_v2";
+
+    // Assistants this app replaces on first run: the stock ExtServices one, and Android
+    // System Intelligence from GApps, which only summarizes on Pixel hardware.
+    private static final String[] REPLACED_ASSISTANT_PACKAGES = {
+            "android.ext.services",
+            "com.android.ext.services",
+            "com.google.android.ext.services",
+            "com.google.android.as",
+    };
 
     private AssistantActivation() {}
 
@@ -41,15 +52,17 @@ public final class AssistantActivation {
     }
 
     /**
-     * Takes over from the stock ExtServices assistant once, so devices updated from a build
-     * without this app pick it up. Later changes by the user are left alone.
+     * Takes over from the stock or GApps assistant once, so devices updated from a build
+     * without this app (or with GApps, whose default overrides ours) pick it up. Later
+     * changes by the user are left alone.
      */
     public static void migrateOnce(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         if (prefs.getBoolean(KEY_MIGRATED, false)) return;
         ComponentName current = context.getSystemService(NotificationManager.class)
                 .getAllowedNotificationAssistant();
-        if (current == null || current.getPackageName().contains("ext.services")) {
+        if (current == null || Arrays.asList(REPLACED_ASSISTANT_PACKAGES)
+                .contains(current.getPackageName())) {
             Log.i(TAG, "Replacing notification assistant " + current);
             activate(context);
         }
