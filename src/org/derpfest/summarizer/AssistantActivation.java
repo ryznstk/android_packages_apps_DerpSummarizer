@@ -19,7 +19,7 @@ import java.util.Arrays;
 public final class AssistantActivation {
     private static final String TAG = "AssistantActivation";
     private static final String PREFS = "activation";
-    private static final String KEY_MIGRATED = "migrated_v2";
+    private static final String KEY_MIGRATED = "migrated_v3";
 
     // Assistants this app replaces on first run: the stock ExtServices one, and Android
     // System Intelligence from GApps, which only summarizes on Pixel hardware.
@@ -42,30 +42,41 @@ public final class AssistantActivation {
         return component(context).equals(current);
     }
 
-    public static void activate(Context context) {
+    /** @return true when this app is the notification assistant afterwards. */
+    public static boolean activate(Context context) {
         try {
             context.getSystemService(NotificationManager.class)
                     .setNotificationAssistantAccessGranted(component(context), true);
         } catch (SecurityException e) {
             Log.e(TAG, "Unable to become the notification assistant", e);
+            return false;
         }
+        return isActive(context);
     }
 
     /**
-     * Takes over from the stock or GApps assistant once, so devices updated from a build
-     * without this app (or with GApps, whose default overrides ours) pick it up. Later
-     * changes by the user are left alone.
+     * Takes over from the stock or GApps assistant, so a GMS build whose config still
+     * names Android System Intelligence picks this app up. The preference is recorded
+     * only after the grant sticks, or when some other assistant was already chosen.
+     * A failed grant is tried again on the next boot and whenever model settings open.
      */
     public static void migrateOnce(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         if (prefs.getBoolean(KEY_MIGRATED, false)) return;
+        if (isActive(context)) {
+            prefs.edit().putBoolean(KEY_MIGRATED, true).apply();
+            return;
+        }
         ComponentName current = context.getSystemService(NotificationManager.class)
                 .getAllowedNotificationAssistant();
-        if (current == null || Arrays.asList(REPLACED_ASSISTANT_PACKAGES)
+        if (current != null && !Arrays.asList(REPLACED_ASSISTANT_PACKAGES)
                 .contains(current.getPackageName())) {
-            Log.i(TAG, "Replacing notification assistant " + current);
-            activate(context);
+            prefs.edit().putBoolean(KEY_MIGRATED, true).apply();
+            return;
         }
-        prefs.edit().putBoolean(KEY_MIGRATED, true).apply();
+        Log.i(TAG, "Replacing notification assistant " + current);
+        if (activate(context)) {
+            prefs.edit().putBoolean(KEY_MIGRATED, true).apply();
+        }
     }
 }
