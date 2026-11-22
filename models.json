@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "default": "gemma-3-1b-it",
+  "default": "qwen2.5-0.5b-instruct",
   "models": [
     {
-      "id": "gemma-3-1b-it",
-      "name": "Gemma 3 1B",
-      "description": "Fast, short summaries",
-      "version": "q4_0-116f762",
-      "url": "https://huggingface.co/bartowski/google_gemma-3-1b-it-GGUF/resolve/116f76234503685a98f572982177b11d44ec8ff1/google_gemma-3-1b-it-Q4_0.gguf",
-      "sha256": "4c62ce8950bc6d5ba5124a70fc13ece971fabd4dc5705477f305a6c3eb6294cd",
-      "size": 721918720,
-      "license": "Gemma Terms of Use"
+      "id": "qwen2.5-0.5b-instruct",
+      "name": "Qwen 2.5 0.5B",
+      "description": "Default. Short summaries",
+      "version": "q4_0-9217f5d",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_0.gguf",
+      "sha256": "7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed",
+      "size": 428730208,
+      "license": "Apache 2.0"
     },
     {
       "id": "qwen2.5-1.5b-instruct",
@@ -21,6 +21,17 @@
       "sha256": "dcd819ff094852c38faba6873d8ff0c9d51eadb2844539e52042ae5d647bbfdb",
       "size": 1066227232,
       "license": "Apache 2.0"
+    },
+    {
+      "id": "gemma-3-1b-it",
+      "name": "Gemma 3 1B",
+      "description": "Optional. Gemma Terms of Use",
+      "version": "q4_0-116f762",
+      "url": "https://huggingface.co/bartowski/google_gemma-3-1b-it-GGUF/resolve/116f76234503685a98f572982177b11d44ec8ff1/google_gemma-3-1b-it-Q4_0.gguf",
+      "sha256": "4c62ce8950bc6d5ba5124a70fc13ece971fabd4dc5705477f305a6c3eb6294cd",
+      "size": 721918720,
+      "license": "Gemma Terms of Use",
+      "licenseUrl": "https://ai.google.dev/gemma/terms"
     }
   ]
 }

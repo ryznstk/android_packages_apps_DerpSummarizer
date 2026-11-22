@@ -31,6 +31,10 @@
     <string name="model_delete_title">Delete model</string>
     <string name="model_delete_summary">Frees %1$s. Summaries stop until a model is downloaded again</string>
     <string name="model_delete_confirm">Delete %1$s from this device?</string>
+    <string name="model_license_title">License for %1$s</string>
+    <string name="model_license_message">%1$s is covered by the %2$s. Read them before downloading. Agreeing starts the download.</string>
+    <string name="model_license_view">View terms</string>
+    <string name="model_license_accept">Agree and download</string>
 
     <string name="check_updates_title">Check for updates</string>
     <string name="check_updates_never">Never checked</string>

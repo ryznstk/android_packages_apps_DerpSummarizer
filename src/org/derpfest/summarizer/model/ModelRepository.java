@@ -46,6 +46,7 @@ public final class ModelRepository {
     private static final String KEY_CATALOG = "catalog_json";
     private static final String KEY_LAST_CHECK = "last_check";
     private static final String KEY_INSTALLED_PREFIX = "installed_version_";
+    private static final String KEY_LICENSE_PREFIX = "license_accepted_";
 
     public enum Status { IDLE, DOWNLOADING, VERIFYING, FAILED }
 
@@ -139,6 +140,16 @@ public final class ModelRepository {
 
     public void setWifiOnly(boolean wifiOnly) {
         mPrefs.edit().putBoolean(KEY_WIFI_ONLY, wifiOnly).apply();
+    }
+
+    /** Apache models are accepted by shipping them. Others wait for an explicit choice. */
+    public boolean isLicenseAccepted(ModelInfo model) {
+        return !model.requiresLicenseAcceptance()
+                || mPrefs.getBoolean(KEY_LICENSE_PREFIX + model.id, false);
+    }
+
+    public void acceptLicense(ModelInfo model) {
+        mPrefs.edit().putBoolean(KEY_LICENSE_PREFIX + model.id, true).apply();
     }
 
     public long getLastCheckTime() {

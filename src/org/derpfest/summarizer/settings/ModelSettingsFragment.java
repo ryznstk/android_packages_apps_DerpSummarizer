@@ -6,6 +6,9 @@
 package org.derpfest.summarizer.settings;
 
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -202,11 +205,43 @@ public class ModelSettingsFragment extends PreferenceFragmentCompat
             mRepository.cancelDownload();
             return;
         }
+        if (!mRepository.isLicenseAccepted(model)) {
+            confirmLicense(model);
+            return;
+        }
+        startDownload(model);
+    }
+
+    private void startDownload(ModelInfo model) {
         if (mRepository.isInstalled(model) && !mRepository.isUpdateAvailable(model)) {
             // Redownload: drop the current copy first so the file is fetched from scratch.
             mRepository.delete(model);
         }
         mRepository.startDownload();
+    }
+
+    private void confirmLicense(ModelInfo model) {
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.model_license_title, model.name))
+                .setMessage(getString(R.string.model_license_message, model.name, model.license))
+                .setPositiveButton(R.string.model_license_accept, (d, w) -> {
+                    mRepository.acceptLicense(model);
+                    startDownload(model);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(R.string.model_license_view, null)
+                .create();
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
+                .setOnClickListener(v -> openLicense(model)));
+        dialog.show();
+    }
+
+    private void openLicense(ModelInfo model) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(model.licenseUrl)));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(requireContext(), model.licenseUrl, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void confirmDelete() {

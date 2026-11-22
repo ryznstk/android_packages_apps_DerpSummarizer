@@ -18,6 +18,8 @@ public final class ModelInfo {
     public final String sha256;
     public final long size;
     public final String license;
+    /** Page the user must open and accept before this model can be downloaded. */
+    public final String licenseUrl;
 
     ModelInfo(JSONObject json) throws JSONException {
         id = json.getString("id");
@@ -28,5 +30,11 @@ public final class ModelInfo {
         sha256 = json.getString("sha256").toLowerCase();
         size = json.getLong("size");
         license = json.optString("license");
+        licenseUrl = json.optString("licenseUrl");
+    }
+
+    /** True when the catalog requires an explicit accept before download. */
+    public boolean requiresLicenseAcceptance() {
+        return !licenseUrl.isEmpty();
     }
 }
