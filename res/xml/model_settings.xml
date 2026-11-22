@@ -46,10 +46,6 @@
             android:key="model_delete"
             android:title="@string/model_delete_title" />
 
-        <Preference
-            android:key="check_updates"
-            android:title="@string/check_updates_title" />
-
         <SwitchPreferenceCompat
             android:key="wifi_only"
             android:title="@string/wifi_only_title"

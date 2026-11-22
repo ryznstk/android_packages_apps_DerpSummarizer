@@ -10,7 +10,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 
 import androidx.annotation.MainThread;
 import androidx.annotation.Nullable;
@@ -19,30 +18,24 @@ import org.derpfest.summarizer.R;
 import org.derpfest.summarizer.summary.SummaryEngine;
 import org.json.JSONException;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Keeps track of the model catalog, which model is selected, what is installed on disk and
- * the state of any running download. All listeners are called on the main thread.
+ * the state of any running download. The catalog is the models.json shipped in this apk,
+ * which is also the pin for each download URL and SHA-256. All listeners are called on the
+ * main thread.
  */
 public final class ModelRepository {
-    private static final String TAG = "SummarizerModels";
-
-    static final String CATALOG_URL = "https://raw.githubusercontent.com/"
-            + "derpfest-lemonadep-oddlyspaced/android_packages_apps_DerpSummarizer/17/models.json";
-
     private static final String PREFS = "models";
     private static final String KEY_SELECTED = "selected_model";
     private static final String KEY_WIFI_ONLY = "wifi_only";
+    // Written by builds that fetched models.json from GitHub. Cleared so it cannot override
+    // the catalog shipped in the apk.
     private static final String KEY_CATALOG = "catalog_json";
     private static final String KEY_LAST_CHECK = "last_check";
     private static final String KEY_INSTALLED_PREFIX = "installed_version_";
@@ -73,17 +66,11 @@ public final class ModelRepository {
         void onModelsChanged();
     }
 
-    /** Result of a catalog refresh. */
-    public interface CheckCallback {
-        void onChecked(boolean success, @Nullable String error);
-    }
-
     private static ModelRepository sInstance;
 
     private final Context mContext;
     private final SharedPreferences mPrefs;
     private final Handler mMainHandler = new Handler(Looper.getMainLooper());
-    private final ExecutorService mNetworkExecutor = Executors.newSingleThreadExecutor();
     private final CopyOnWriteArrayList<Listener> mListeners = new CopyOnWriteArrayList<>();
 
     private ModelCatalog mCatalog;
@@ -104,13 +91,8 @@ public final class ModelRepository {
     }
 
     private ModelCatalog loadCatalog() {
-        String cached = mPrefs.getString(KEY_CATALOG, null);
-        if (cached != null) {
-            try {
-                return ModelCatalog.parse(cached);
-            } catch (JSONException e) {
-                Log.w(TAG, "Ignoring bad cached catalog", e);
-            }
+        if (mPrefs.contains(KEY_CATALOG) || mPrefs.contains(KEY_LAST_CHECK)) {
+            mPrefs.edit().remove(KEY_CATALOG).remove(KEY_LAST_CHECK).apply();
         }
         try (InputStream in = mContext.getResources().openRawResource(R.raw.models)) {
             return ModelCatalog.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
@@ -150,10 +132,6 @@ public final class ModelRepository {
 
     public void acceptLicense(ModelInfo model) {
         mPrefs.edit().putBoolean(KEY_LICENSE_PREFIX + model.id, true).apply();
-    }
-
-    public long getLastCheckTime() {
-        return mPrefs.getLong(KEY_LAST_CHECK, 0);
     }
 
     File modelDir() {
@@ -229,50 +207,6 @@ public final class ModelRepository {
         partFile(model).delete();
         mPrefs.edit().remove(KEY_INSTALLED_PREFIX + model.id).apply();
         notifyChanged();
-    }
-
-    /** Fetches the latest catalog from GitHub. */
-    public void checkForUpdates(@Nullable CheckCallback callback) {
-        mNetworkExecutor.execute(() -> {
-            String error = null;
-            try {
-                String text = fetch(CATALOG_URL);
-                ModelCatalog catalog = ModelCatalog.parse(text);
-                synchronized (this) {
-                    mCatalog = catalog;
-                }
-                mPrefs.edit()
-                        .putString(KEY_CATALOG, text)
-                        .putLong(KEY_LAST_CHECK, System.currentTimeMillis())
-                        .apply();
-            } catch (IOException | JSONException e) {
-                Log.w(TAG, "Catalog check failed", e);
-                error = e.getMessage();
-            }
-            final String result = error;
-            mMainHandler.post(() -> {
-                notifyChanged();
-                if (callback != null) callback.onChecked(result == null, result);
-            });
-        });
-    }
-
-    private static String fetch(String url) throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setConnectTimeout(15_000);
-        connection.setReadTimeout(15_000);
-        connection.setUseCaches(false);
-        try {
-            int code = connection.getResponseCode();
-            if (code != HttpURLConnection.HTTP_OK) throw new IOException("HTTP " + code);
-            try (InputStream in = connection.getInputStream()) {
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                in.transferTo(out);
-                return out.toString(StandardCharsets.UTF_8);
-            }
-        } finally {
-            connection.disconnect();
-        }
     }
 
     // Called by ModelDownloadService.

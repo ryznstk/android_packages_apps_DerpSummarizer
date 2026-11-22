@@ -13,7 +13,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.text.format.DateUtils;
 import android.text.format.Formatter;
 import android.widget.Toast;
 
@@ -44,10 +43,8 @@ public class ModelSettingsFragment extends PreferenceFragmentCompat
     private Preference mModelStatus;
     private Preference mDownload;
     private Preference mDelete;
-    private Preference mCheckUpdates;
     private SwitchPreferenceCompat mWifiOnly;
     private Preference mTrySummary;
-    private boolean mChecking;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -59,7 +56,6 @@ public class ModelSettingsFragment extends PreferenceFragmentCompat
         mModelStatus = findPreference("model_status");
         mDownload = findPreference("model_download");
         mDelete = findPreference("model_delete");
-        mCheckUpdates = findPreference("check_updates");
         mWifiOnly = findPreference("wifi_only");
         mTrySummary = findPreference("try_summary");
 
@@ -80,10 +76,6 @@ public class ModelSettingsFragment extends PreferenceFragmentCompat
         });
         mDelete.setOnPreferenceClickListener(p -> {
             confirmDelete();
-            return true;
-        });
-        mCheckUpdates.setOnPreferenceClickListener(p -> {
-            checkForUpdates();
             return true;
         });
         mWifiOnly.setOnPreferenceChangeListener((p, value) -> {
@@ -184,16 +176,6 @@ public class ModelSettingsFragment extends PreferenceFragmentCompat
                         size(mRepository.getInstalledSize(model)))
                 : null);
 
-        if (mChecking) {
-            mCheckUpdates.setSummary(R.string.check_updates_checking);
-        } else {
-            long last = mRepository.getLastCheckTime();
-            mCheckUpdates.setSummary(last == 0 ? getString(R.string.check_updates_never)
-                    : getString(R.string.check_updates_last,
-                            DateUtils.getRelativeTimeSpanString(last)));
-        }
-        mCheckUpdates.setEnabled(!mChecking);
-
         mWifiOnly.setChecked(mRepository.isWifiOnly());
         mTrySummary.setEnabled(installed && !downloading);
     }
@@ -252,26 +234,6 @@ public class ModelSettingsFragment extends PreferenceFragmentCompat
                         (d, w) -> mRepository.delete(model))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
-    }
-
-    private void checkForUpdates() {
-        mChecking = true;
-        update();
-        mRepository.checkForUpdates((success, error) -> {
-            mChecking = false;
-            if (!isAdded()) return;
-            update();
-            ModelInfo model = mRepository.getSelectedModel();
-            String message;
-            if (!success) {
-                message = getString(R.string.check_updates_failed, error);
-            } else if (mRepository.isUpdateAvailable(model)) {
-                message = getString(R.string.check_updates_found);
-            } else {
-                message = getString(R.string.check_updates_up_to_date);
-            }
-            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
-        });
     }
 
     private void trySummary() {
