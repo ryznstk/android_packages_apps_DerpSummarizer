@@ -10,7 +10,7 @@
 struct llama_model;
 struct llama_context;
 
-namespace derp {
+namespace evolution {
 
 // Owns a loaded GGUF model and runs short, greedy generations on it.
 class Summarizer {
@@ -35,4 +35,4 @@ class Summarizer {
     int threads_ = 4;
 };
 
-}  // namespace derp
+}  // namespace evolution

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.derpfest.summarizer.notification;
+package org.evolution.summarizer.notification;
 
 import android.os.Handler;
 import android.os.Looper;

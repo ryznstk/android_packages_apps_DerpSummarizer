@@ -4,12 +4,12 @@
 //
 
 cc_library_shared {
-    name: "libderpsummarizer_jni",
+    name: "libevosummarizer_jni",
     srcs: [
         "summarizer_core.cpp",
         "summarizer_jni.cpp",
     ],
-    static_libs: ["libllama_derp"],
+    static_libs: ["libllama_evo"],
     header_libs: ["jni_headers"],
     cflags: [
         "-Wall",

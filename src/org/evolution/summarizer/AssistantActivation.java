@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer;
+package org.evolution.summarizer;
 
 import android.app.NotificationManager;
 import android.content.ComponentName;
@@ -11,7 +11,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
-import org.derpfest.summarizer.notification.SummarizerAssistant;
+import org.evolution.summarizer.notification.SummarizerAssistant;
 
 import java.util.Arrays;
 

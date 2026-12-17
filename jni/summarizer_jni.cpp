@@ -19,12 +19,12 @@ std::string to_string(JNIEnv* env, jstring value) {
     return out;
 }
 
-derp::Summarizer* from_handle(jlong handle) {
-    return reinterpret_cast<derp::Summarizer*>(handle);
+evolution::Summarizer* from_handle(jlong handle) {
+    return reinterpret_cast<evolution::Summarizer*>(handle);
 }
 
 jlong native_load(JNIEnv* env, jclass, jstring path, jint threads) {
-    auto* summarizer = new derp::Summarizer();
+    auto* summarizer = new evolution::Summarizer();
     std::string error;
     if (!summarizer->load(to_string(env, path), threads, &error)) {
         delete summarizer;
@@ -35,7 +35,7 @@ jlong native_load(JNIEnv* env, jclass, jstring path, jint threads) {
 
 jstring native_generate(JNIEnv* env, jclass, jlong handle, jstring system, jstring user,
                         jint max_tokens) {
-    derp::Summarizer* summarizer = from_handle(handle);
+    evolution::Summarizer* summarizer = from_handle(handle);
     if (summarizer == nullptr) return nullptr;
     std::string error;
     std::string out = summarizer->generate(to_string(env, system), to_string(env, user),
@@ -72,7 +72,7 @@ const JNINativeMethod kMethods[] = {
 extern "C" JNIEXPORT jint JNI_OnLoad(JavaVM* vm, void*) {
     JNIEnv* env = nullptr;
     if (vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) != JNI_OK) return JNI_ERR;
-    jclass clazz = env->FindClass("org/derpfest/summarizer/llm/NativeSummarizer");
+    jclass clazz = env->FindClass("org/evolution/summarizer/llm/NativeSummarizer");
     if (clazz == nullptr) return JNI_ERR;
     if (env->RegisterNatives(clazz, kMethods, sizeof(kMethods) / sizeof(kMethods[0])) != 0) {
         return JNI_ERR;

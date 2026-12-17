@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.notification;
+package org.evolution.summarizer.notification;
 
 import static android.content.pm.PackageManager.FEATURE_WATCH;
 
@@ -36,8 +36,8 @@ import androidx.annotation.Nullable;
 import com.android.textclassifier.notification.SmartSuggestions;
 import com.android.textclassifier.notification.SmartSuggestionsHelper;
 
-import org.derpfest.summarizer.summary.ConversationFormatter;
-import org.derpfest.summarizer.summary.SummaryEngine;
+import org.evolution.summarizer.summary.ConversationFormatter;
+import org.evolution.summarizer.summary.SummaryEngine;
 
 import java.util.ArrayList;
 import java.util.List;

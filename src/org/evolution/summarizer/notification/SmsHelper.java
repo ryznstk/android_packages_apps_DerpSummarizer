@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.derpfest.summarizer.notification;
+package org.evolution.summarizer.notification;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

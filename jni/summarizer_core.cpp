@@ -10,7 +10,7 @@
 
 #include "llama.h"
 
-namespace derp {
+namespace evolution {
 
 namespace {
 
@@ -140,4 +140,4 @@ std::string Summarizer::generate(const std::string& system, const std::string& u
     return out;
 }
 
-}  // namespace derp
+}  // namespace evolution

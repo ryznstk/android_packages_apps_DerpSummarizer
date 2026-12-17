@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.summary;
+package org.evolution.summarizer.summary;
 
 import android.app.Notification;
 import android.app.Person;

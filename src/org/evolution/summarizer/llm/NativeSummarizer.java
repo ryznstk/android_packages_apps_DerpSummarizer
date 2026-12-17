@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.llm;
+package org.evolution.summarizer.llm;
 
 import androidx.annotation.Nullable;
 
@@ -13,7 +13,7 @@ import java.io.Closeable;
 public final class NativeSummarizer implements Closeable {
 
     static {
-        System.loadLibrary("derpsummarizer_jni");
+        System.loadLibrary("evosummarizer_jni");
     }
 
     private long mHandle;

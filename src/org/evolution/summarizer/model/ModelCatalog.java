@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.model;
+package org.evolution.summarizer.model;
 
 import androidx.annotation.Nullable;
 

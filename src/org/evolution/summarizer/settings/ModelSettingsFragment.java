@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.settings;
+package org.evolution.summarizer.settings;
 
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
@@ -21,13 +21,13 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
 
-import org.derpfest.summarizer.AssistantActivation;
-import org.derpfest.summarizer.R;
-import org.derpfest.summarizer.model.ModelInfo;
-import org.derpfest.summarizer.model.ModelRepository;
-import org.derpfest.summarizer.model.ModelRepository.DownloadState;
-import org.derpfest.summarizer.model.ModelRepository.Status;
-import org.derpfest.summarizer.summary.SummaryEngine;
+import org.evolution.summarizer.AssistantActivation;
+import org.evolution.summarizer.R;
+import org.evolution.summarizer.model.ModelInfo;
+import org.evolution.summarizer.model.ModelRepository;
+import org.evolution.summarizer.model.ModelRepository.DownloadState;
+import org.evolution.summarizer.model.ModelRepository.Status;
+import org.evolution.summarizer.summary.SummaryEngine;
 
 import java.util.List;
 

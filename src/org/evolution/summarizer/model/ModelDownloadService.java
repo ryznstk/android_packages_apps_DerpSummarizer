@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.model;
+package org.evolution.summarizer.model;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -19,10 +19,10 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
-import org.derpfest.summarizer.R;
-import org.derpfest.summarizer.model.ModelRepository.DownloadState;
-import org.derpfest.summarizer.model.ModelRepository.Status;
-import org.derpfest.summarizer.settings.ModelSettingsActivity;
+import org.evolution.summarizer.R;
+import org.evolution.summarizer.model.ModelRepository.DownloadState;
+import org.evolution.summarizer.model.ModelRepository.Status;
+import org.evolution.summarizer.settings.ModelSettingsActivity;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -40,8 +40,8 @@ import java.util.HexFormat;
 public class ModelDownloadService extends Service {
     private static final String TAG = "SummarizerDownload";
 
-    static final String ACTION_START = "org.derpfest.summarizer.action.DOWNLOAD";
-    static final String ACTION_CANCEL = "org.derpfest.summarizer.action.CANCEL_DOWNLOAD";
+    static final String ACTION_START = "org.evolution.summarizer.action.DOWNLOAD";
+    static final String ACTION_CANCEL = "org.evolution.summarizer.action.CANCEL_DOWNLOAD";
     static final String EXTRA_MODEL_ID = "model_id";
 
     private static final String CHANNEL_ID = "model_download";

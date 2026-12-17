@@ -4,7 +4,7 @@
 //
 
 android_app {
-    name: "DerpSummarizer",
+    name: "EvoSummarizer",
 
     defaults: ["SettingsLibDefaults"],
 
@@ -16,7 +16,7 @@ android_app {
     certificate: "platform",
     system_ext_specific: true,
     privileged: true,
-    privapp_allowlist: "privapp_allowlist_org.derpfest.summarizer.xml",
+    privapp_allowlist: "privapp_allowlist_org.evolution.summarizer.xml",
 
     // ExtServices is replaced as the notification assistant, see SummarizerAssistant.
     static_libs: [
@@ -26,7 +26,7 @@ android_app {
         "TextClassifierNotificationLibNoManifest",
     ],
 
-    jni_libs: ["libderpsummarizer_jni"],
+    jni_libs: ["libevosummarizer_jni"],
     // Keep the library inside the APK; it is loaded from system_ext.
     use_embedded_native_libs: true,
     compile_multilib: "64",

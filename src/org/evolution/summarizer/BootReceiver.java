@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer;
+package org.evolution.summarizer;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

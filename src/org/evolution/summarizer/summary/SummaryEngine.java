@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.summarizer.summary;
+package org.evolution.summarizer.summary;
 
 import android.content.Context;
 import android.os.SystemClock;
@@ -12,8 +12,8 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
-import org.derpfest.summarizer.llm.NativeSummarizer;
-import org.derpfest.summarizer.model.ModelRepository;
+import org.evolution.summarizer.llm.NativeSummarizer;
+import org.evolution.summarizer.model.ModelRepository;
 
 import java.io.File;
 import java.util.concurrent.Executors;
